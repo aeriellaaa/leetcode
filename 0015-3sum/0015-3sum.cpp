@@ -1,31 +1,33 @@
 class Solution {
 public:
-    vector<vector<int>> threeSum(vector<int>& s) {
-        sort(s.begin(),s.end());
-        vector<vector<int>> result;
-        for(int i = 0;i<=(int)s.size() - 3; i++){
-            if(i>0 && s[i] == s[i-1]) continue;
-            int k = i+1;
-            int j = s.size() - 1;
-            while(i < j && k < j){
-                int sum1 = s[i] +s[j];
-                int lookingfor = 0 - sum1;
-                if(s[k] == lookingfor){
-                    result.push_back({s[k],s[i],s[j]});
-                    k++;
-                    j--;
-                    while(k < j && s[k]== s[ k - 1]) k++;
-                    while(k <j && s[j]== s[j+1]) j--;
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        
+        sort(nums.begin(),nums.end());
+        map<vector<int>,int>mp;
+        int n = nums.size();
+        for(int i = 0;i < n -2 ; i ++){
+            int j = i +1;
+            int k = n -1;
+            while (j < k){
+                int sum =  nums[i] + nums[j] + nums[k];
+                if (sum > 0){
+                    k--;
                 }
-                else if (s[k]<lookingfor){
-                    k++;
+                else if (sum < 0){
+                    j++;
                 }
-                else{
-                    j--;
+                else if(sum == 0){
+                    mp[{nums[i],nums[j],nums[k]}]++;
+                    j++;
+                    k--;
                 }
             }
         }
-        return result;        
+        vector<vector<int>>ans;
+        for(auto it:mp){
+            ans.push_back(it.first);
+        }
+        return ans;
+
     }
-    
 };
